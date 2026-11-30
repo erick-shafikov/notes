@@ -80,7 +80,7 @@ const totalDeposit = nameToDeposit.values().reduce((a, b) => a + b);
 
 - Iterator.prototype[Symbol.toStringTag]
 
-## методы экземпляра (нет в safari):
+## методы экземпляра:
 
 ### drop() - пропускает несколько итераций
 

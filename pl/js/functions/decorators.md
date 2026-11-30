@@ -126,7 +126,7 @@ function f(a, b, c) {
 f(1, "a", true); //1,'a',true – возвращает строку через запятую
 ```
 
-# Caring
+# Каррирование
 
 ```js
 function sum(a) {
@@ -161,28 +161,37 @@ function f(a) {
 
 ## Продвинутая реализация каррирования со множеством аргументов
 
-Каррирование функции – трансформация функции, при которой function(a, b, c) может вызываться как function(a)(b)(c)
-Каррирование не вызывает функцию, оно просто трансформирует ее Работает только с фиксированным количеством аргументов
+Каррирование — это преобразование функции `func(a, b, c)` в функцию, которую можно
+вызывать частями: `func(a)(b)(c)`, `func(a, b)(c)` или обычным способом
+`func(a, b, c)`.
+
+Обёртка накапливает аргументы, пока их количество не станет не меньше
+`func.length` — числа параметров в объявлении исходной функции. После этого она
+вызывает исходную функцию, сохраняя её контекст `this`.
 
 ```js
 function curry(func) {
   return function curried(...args) {
     if (args.length >= func.length) {
-      //если количество переданных аргументов args совпадает c количеством аргументов при объявлении функции func тогда функция переходит к ней и выполняет ее
       return func.apply(this, args);
-    } else {
-      return function (...args2) {
-        //если аргументов в вызове меньше, ты вызывается обертка которая складывает вызовы и аргументы в args рекурсия
-        return curried.apply(this, args.concat(args2));
-      };
     }
+
+    return function (...args2) {
+      return curried.apply(this, args.concat(args2));
+    };
   };
 }
-function sum(a, b, c) {
+
+const sum = (a, b, c) => {
   return a + b + c;
-}
-let curriedSum = curry(sum);
-alert(curriedSum(1, 2, 3));
-alert(curriedSum(1)(2, 3));
-alert(curriedSum(1)(2)(3));
+};
+
+const curriedSum = curry(sum);
+
+console.log(curriedSum(1, 2, 3)); // 6
+console.log(curriedSum(1)(2, 3)); // 6
+console.log(curriedSum(1)(2)(3)); // 6
 ```
+
+Реализация рассчитана на функции с фиксированным количеством параметров:
+параметры со значениями по умолчанию и rest-параметры влияют на `func.length`.
