@@ -247,3 +247,62 @@ x = np.arange(-1.0, 1.0, 0.1)
 ones = np.ones((len(x), 1))
 X = np.hstack((ones, x.reshape(-1, 1)))
 ```
+
+# np.unique
+
+Возвращает уникальные значения массива. По умолчанию многомерный массив
+разворачивается в одномерный, а результат сортируется.
+
+```python
+np.unique(a, return_index=False, return_inverse=False, return_counts=False, axis=None)
+```
+
+- `return_index=True` — индексы первых вхождений уникальных значений во входном массиве;
+- `return_inverse=True` — для каждого элемента входа его индекс в массиве уникальных значений;
+- `return_counts=True` — число вхождений каждого уникального значения;
+- `axis=0` — уникальные строки в двумерном массиве, `axis=1` — уникальные столбцы.
+
+Дополнительные массивы возвращаются в порядке `(values, indices, inverse, counts)`
+с пропуском отключённых частей.
+
+```python
+import numpy as np
+
+a = np.array([3, 1, 3, 2, 1, 3])
+values, indices, inverse, counts = np.unique(
+    a, return_index=True, return_inverse=True, return_counts=True
+)
+
+values              # [1, 2, 3]
+indices             # [1, 3, 0]
+inverse             # [2, 0, 2, 1, 0, 2]
+counts              # [2, 1, 3] — значение 1 встречается 2 раза
+a[indices]          # [1, 2, 3]
+values[inverse]     # [3, 1, 3, 2, 1, 3] — исходный массив
+a[np.sort(indices)] # [3, 1, 2] — порядок первого появления
+```
+
+Уникальные значения, строки и столбцы в двумерном массиве.
+
+```python
+m = np.array([[1, 1, 2], [3, 3, 4], [1, 1, 2]])
+
+np.unique(m)          # [1, 2, 3, 4]
+np.unique(m, axis=0)  # [[1, 1, 2], [3, 3, 4]]
+np.unique(m, axis=1)  # [[1, 2], [3, 4], [1, 2]]
+```
+
+Подсчёт долей классов для [критерия Джини](../../ml/logic-classification/1-decision-trees.md#критерий-джини).
+
+```python
+y = np.array([0, 1, 0, 0, 1])
+classes, counts = np.unique(y, return_counts=True)
+proportions = counts / counts.sum()  # [0.6, 0.4]
+gini = 1 - np.sum(proportions**2)    # 0.48
+```
+
+Для числовых массивов при `axis=None` параметр `equal_nan=True` (по умолчанию
+с NumPy 1.24) объединяет повторяющиеся `NaN`. С NumPy 2.3 доступен параметр
+`sorted=False`, при котором порядок результата не гарантируется.
+
+[Документация NumPy](https://numpy.org/doc/stable/reference/generated/numpy.unique.html)
