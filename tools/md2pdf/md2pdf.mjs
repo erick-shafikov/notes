@@ -97,27 +97,36 @@ function findBrowser() {
   return found;
 }
 
+const PAGE_BACKGROUND = '#0d1117';
+
 const STYLE = `
-@page { size: A4; margin: 14mm 12mm; }
+@page { size: A4; margin: 14mm 12mm; background: ${PAGE_BACKGROUND}; }
 * { box-sizing: border-box; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 11pt; line-height: 1.55; color: #1f2328; margin: 0; }
+html {
+  color-scheme: dark;
+  background: ${PAGE_BACKGROUND};
+  --surface: #161b22;
+  --border: #3d4652;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 11pt; line-height: 1.55; color: #e6edf3; margin: 0; }
 h1, h2, h3, h4 { line-height: 1.25; margin: 1.3em 0 0.5em; break-after: avoid; }
-h1 { font-size: 1.7em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.25em; }
-h2 { font-size: 1.4em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.2em; }
+h1 { font-size: 1.7em; border-bottom: 1px solid var(--border); padding-bottom: 0.25em; }
+h2 { font-size: 1.4em; border-bottom: 1px solid var(--border); padding-bottom: 0.2em; }
 h3 { font-size: 1.2em; }
 p, ul, ol, blockquote, table, pre { margin: 0 0 0.9em; }
-a { color: #0969da; text-decoration: none; }
-code { font-family: Consolas, "Courier New", monospace; font-size: 0.9em; background: #eff1f3; padding: 0.1em 0.3em; border-radius: 4px; }
-pre { background: #f6f8fa; border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+a { color: #79b8ff; text-decoration: none; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 0.9em; background: var(--surface); padding: 0.1em 0.3em; border-radius: 4px; }
+pre { background: var(--surface); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
 pre code { background: none; padding: 0; }
-blockquote { border-left: 4px solid #d0d7de; color: #59636e; padding: 0 1em; margin-left: 0; }
+blockquote { border-left: 4px solid var(--border); color: #aab6c4; padding: 0 1em; margin-left: 0; }
 table { border-collapse: collapse; max-width: 100%; }
-th, td { border: 1px solid #d0d7de; padding: 5px 10px; }
-th { background: #f6f8fa; }
+th, td { border: 1px solid var(--border); padding: 5px 10px; }
+th { background: var(--surface); }
 tr { break-inside: avoid; }
 img, svg { max-width: 100%; height: auto; }
-hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.5em 0; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.5em 0; }
 .katex-display { margin: 0.9em 0; overflow-x: auto; overflow-y: hidden; break-inside: avoid; }
 .katex { font-size: 1.05em; }
 `;
@@ -127,7 +136,7 @@ function createRenderer() {
   md.use(texmath, {
     engine: katex,
     delimiters: 'dollars',
-    katexOptions: { throwOnError: false, strict: 'ignore', output: 'html' },
+    katexOptions: { throwOnError: false, errorColor: '#ff938a', strict: 'ignore', output: 'html' },
   });
   return md;
 }
